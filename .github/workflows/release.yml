@@ -1,7 +1,11 @@
 name: Release
 
-# Publishes to nuget.org when a version tag such as v1.0.0 is pushed.
-# nuget.org trusts this file by name (Trusted Publishing), so no API key is stored.
+# Publishes to GitHub Packages (the xriskbooks organization's private NuGet feed)
+# when a version tag such as v1.0.0 is pushed.
+#
+# To publish to nuget.org later instead: add `id-token: write`, sign in with
+# NuGet/login@v1 (Trusted Publishing, user from secrets.NUGET_USER), and push to
+# https://api.nuget.org/v3/index.json with the key it returns.
 
 on:
   push:
@@ -15,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # lets nuget.org verify this run through GitHub's OIDC token
+      packages: write
     steps:
       - uses: actions/checkout@v5
 
@@ -40,11 +44,10 @@ jobs:
 
       - run: dotnet pack src/HumanId -c Release --no-build -p:Version=${{ steps.version.outputs.version }} -o artifacts
 
-      - name: NuGet login (OIDC → short-lived API key)
-        uses: NuGet/login@v1
-        id: login
-        with:
-          user: ${{ secrets.NUGET_USER }}
-
-      - name: Push to nuget.org
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+      # GitHub Packages has no symbol server, so the .snupkg stays behind.
+      - name: Push to GitHub Packages
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --source https://nuget.pkg.github.com/xriskbooks/index.json
+          --api-key ${{ secrets.GITHUB_TOKEN }}
+          --no-symbols

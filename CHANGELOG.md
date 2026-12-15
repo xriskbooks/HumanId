@@ -5,7 +5,9 @@ All notable changes to the HumanId package are listed here. The format follows
 
 ## Unreleased
 
-First release, as version 1.0.0.
+## 1.0.0 - 2026-12-15
+
+First release.
 
 ### Added
 
