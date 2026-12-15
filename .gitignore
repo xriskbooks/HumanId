@@ -12,3 +12,4 @@ TestResults/
 *.snupkg
 appsettings.Development.json
 .env
+*.stackdump
