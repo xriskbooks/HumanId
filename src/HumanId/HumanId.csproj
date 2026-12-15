@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Version>1.0.0</Version>
+    <PackageId>HumanId</PackageId>
+    <Description>Turns numeric database IDs into short, human-readable letter codes and back again: deterministic, collision-free, seeded per table, with an optional profanity-safe alphabet and DI registration.</Description>
+    <PackageTags>id;encoder;decoder;human-readable;short-code;reference-code;obfuscation</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Authors>Louis S. Berman</Authors>
+    <Company>X-Risk Books, LLC</Company>
+    <Copyright>Copyright © 2026 X-Risk Books, LLC</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/xriskbooks/HumanId</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/xriskbooks/HumanId</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>https://github.com/xriskbooks/HumanId/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="HumanId.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>

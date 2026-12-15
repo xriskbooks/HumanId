@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+artifacts/
+BenchmarkDotNet.Artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+appsettings.Development.json
+.env

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+
+      - run: dotnet build HumanId.slnx -c Release
+
+      - run: dotnet test tests/HumanId.Tests -c Release --no-build
+
+      - run: dotnet pack src/HumanId -c Release --no-build -o artifacts
